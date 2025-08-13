@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📧 Mail Quiz</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Giriş Ekranı -->
+    <section id="giris-ekrani" class="ekran aktif">
+      <h1>Mail Quiz</h1>
+      <div class="kart">
+        <input id="input-isim" type="text" placeholder="İsminiz veya nickname" />
+        <div class="role-buttons">
+          <button id="btn-oyuncu">Oyuncu</button>
+          <button id="btn-moderator">Moderatör</button>
+        </div>
+        <p id="giris-hata" class="hata"></p>
+      </div>
+    </section>
+
+    <!-- Lobby -->
+    <section id="lobby-ekrani" class="ekran">
+      <header class="üst">
+        <h2>Bekleme Odası</h2>
+        <div class="lobby-üst-sağ">
+          <button id="btn-start-game" class="gizle">Oyunu Başlat</button>
+          <button id="btn-next-question" class="gizle">Sonraki Soru</button>
+          <button id="btn-reset-game" class="gizle">Sıfırla</button>
+        </div>
+      </header>
+
+      <div class="kutu">
+        <div class="sol">
+          <h3>Oyuncular</h3>
+          <ul id="oyuncu-listesi" class="oyuncu-listesi"></ul>
+        </div>
+        <div class="sag">
+          <h3>Puan Tablosu</h3>
+          <ol id="puan-tablosu" class="puan-tablosu"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Ekranı -->
+    <section id="quiz-ekrani" class="ekran">
+      <header class="üst">
+        <h2>Quiz</h2>
+        <div id="soru-sayaci">Soru: <span id="soru-index">0</span></div>
+      </header>
+
+      <main class="kutu">
+        <div class="icerik">
+          <div class="mail-gorsel">
+            <img id="mail-img" src="/img/placeholder.png" alt="Mail Görseli" />
+          </div>
+          <div class="soru-alani">
+            <p id="soru-metni" class="soru-metni">Soru metni burada</p>
+            <div id="secenekler" class="secenekler"></div>
+            <p id="cevap-haber" class="hata"></p>
+          </div>
+        </div>
+        <aside class="sag">
+          <h3>Canlı Puanlar</h3>
+          <ol id="canli-puanlar" class="puan-tablosu"></ol>
+        </aside>
+      </main>
+    </section>
+    
+
+    <!-- Sonuç Ekranı -->
+    <section id="sonuc-ekrani" class="ekran">
+      <h2>Sonuçlar</h2>
+      <div class="kart">
+        <ol id="sonuc-listesi" class="puan-tablosu"></ol>
+        <button id="btn-geri-lobby">Geriye Dön</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
