@@ -10,10 +10,9 @@ const server = http.createServer(app);
 const io = socketio(server, {
   cors: {
     origin: process.env.NODE_ENV === 'production' 
-      ? ["https://*.vercel.app", "https://your-domain.com"] // Buraya kendi domain'inizi ekleyin
-      : ["http://localhost:3000", "http://localhost:3001"],
-    methods: ["GET", "POST"],
-    credentials: true
+  ? ["https://spencer-vvni.vercel.app"]
+  : ["http://localhost:3000", "http://localhost:3001"],
+
   },
   transports: ['websocket', 'polling']
 });
