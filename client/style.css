@@ -1,178 +1,56 @@
-/* Genel */
-:root{
-  --bg1:#667eea;
-  --bg2:#764ba2;
-  --accent:#ff6f61;
-  --muted: rgba(255,255,255,0.15);
-  --card-bg: rgba(255,255,255,0.12);
+:root {
+  --bg: #0f1221;
+  --card: #151834;
+  --text: #e9ecff;
+  --muted: #aab0d6;
+  --accent: #6c7bff;
+  --accent2: #5de3b9;
+  --danger: #ff6b6b;
+  --btn: #232859;
 }
-
-*{box-sizing:border-box}
-body{
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg,var(--bg1),var(--bg2));
-  color: #fff;
-  margin:0;
-  padding:20px;
-  display:flex;
-  justify-content:center;
-  min-height:100vh;
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 10% 10%, #1a1f4f, #0d1024), var(--bg);
+  color: var(--text);
 }
-
-#app{ width:100%; max-width:980px; }
-
-/* ekranlar */
-.ekran{ display:none; }
-.ekran.aktif{ display:block; }
-
-.kart, .kutu{
-  background: var(--card-bg);
-  padding:18px;
-  border-radius:12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+.container { max-width: 900px; margin: 0 auto; }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid #29306b;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
 }
-
-/* Giriş */
-.kart input{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:none;
-  margin-bottom:12px;
-  font-size:16px;
+.hidden { display: none; }
+h1, h2, h3 { margin: 6px 0 16px; }
+label { display:block; margin: 8px 0 4px; color: var(--muted); }
+input[type="text"], input[type="search"], input:not([type]) {
+  width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2b326d; background: #0f1330; color: var(--text);
 }
-
-.role-buttons{ display:flex; gap:10px; justify-content:center; flex-wrap: wrap; }
-.role-buttons button{
-  padding:10px 16px;
-  border-radius:10px;
-  background:var(--accent);
-  border:none;
-  cursor:pointer;
-  font-weight:700;
-  flex: 1 1 120px;
-  min-width: 120px;
-  transition: background-color 0.3s ease;
+.roles { display: flex; gap: 16px; margin: 10px 0 18px; color: var(--muted); }
+button {
+  cursor:pointer; padding: 10px 14px; border-radius: 10px; border: 1px solid #2b326d;
+  background: var(--btn); color: var(--text); font-weight: 600;
+  transition: transform .05s ease, background .2s ease;
 }
-.role-buttons button:hover {
-  background: #e65555;
-}
-
-/* lobby */
-.üst{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap: wrap; gap:10px; }
-.kutu{ display:flex; gap:18px; margin-top:12px; flex-wrap: wrap; }
-.sol, .sag{ flex:1 1 300px; min-width: 280px; }
-.oyuncu-listesi, .puan-tablosu{
-  list-style:none;
-  padding:0;
-  margin-top:10px;
-  max-height:280px;
-  overflow:auto;
-}
-
-/* Liste elemanları */
-.oyuncu-listesi li, .puan-tablosu li{
-  background: rgba(0,0,0,0.18);
-  padding:8px 12px;
-  border-radius:10px;
-  margin-bottom:8px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.oyuncu-listesi li button {
-  background:#ff6f61;
-  border:none;
-  padding:4px 8px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:700;
-  color:#fff;
-  margin-left:10px;
-  transition: background-color 0.2s ease;
-}
-.oyuncu-listesi li button:hover {
-  background:#e65555;
-}
-
-/* quiz */
-.mail-gorsel img{
-  width:100%;
-  max-height:320px;
-  object-fit:contain;
-  border-radius:12px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.35);
-  margin-bottom:12px;
-}
-.soru-metni{
-  font-weight:800;
-  font-size:20px;
-  margin-bottom:12px;
-  word-break: break-word;
-}
-.secenekler{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.secenekler button{
-  padding:14px;
-  border-radius:12px;
-  border:none;
-  font-weight:800;
-  cursor:pointer;
-  background:var(--accent);
-  color:white;
-  box-shadow:0 6px 18px rgba(0,0,0,0.25);
-  transition: background-color 0.3s ease;
-}
-.secenekler button:hover:not(:disabled) {
-  background:#e65555;
-}
-.secenekler button:disabled{
-  background:#666;
-  opacity:0.75;
-  cursor:default;
-}
-
-/* feedback */
-.hata{
-  color:#ffdfdf;
-  min-height:22px;
-  font-weight:700;
-}
-
-/* sonuç */
-#sonuc-listesi li{
-  background: rgba(0,0,0,0.14);
-  padding:10px;
-  border-radius:8px;
-  margin-bottom:8px;
-  white-space: pre-wrap; /* çok satırlı cevap özeti için */
-}
-
-/* buton gizle sınıfı */
-.gizle{
-  display:none !important;
-}
-
-/* responsive */
-@media(max-width:720px){
-  .kutu{
-    flex-direction:column;
-  }
-  .secenekler{
-    grid-template-columns:1fr;
-  }
-  .role-buttons button {
-    flex: 1 1 100%;
-    min-width: unset;
-  }
-  .üst {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .sol, .sag {
-    min-width: 100%;
-  }
+button:hover { background: #2c3477; }
+button:active { transform: translateY(1px); }
+button.secondary { background: #1a1f42; }
+button.danger { background: #3b1630; border-color: #612146; }
+.error { color: var(--danger); min-height: 22px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.space-between { display:flex; justify-content: space-between; align-items:center; gap: 12px; }
+#playersList { list-style: none; padding: 0; margin: 0; }
+#playersList li { padding: 6px 8px; background: #101437; border: 1px solid #2a2f66; border-radius: 8px; margin-bottom: 6px; }
+#options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+#options button { background: #1a224f; }
+#mailImage { max-width: 220px; border-radius: 12px; border: 1px solid #2a2f66; }
+.muted { color: var(--muted); margin-top: 10px; }
+ol#resultsList { background:#0f1330; border:1px solid #2a2f66; border-radius:12px; padding:12px 20px; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; }
+  #options { grid-template-columns: 1fr; }
 }

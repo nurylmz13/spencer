@@ -1,16 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Mail Quiz</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Spencer Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="style.css" rel="stylesheet" />
 </head>
 <body>
-  <h1>Mail Quiz</h1>
-  <p id="score">Skor: 0</p>
-  <p id="question"></p>
-  <img id="mailImage" src="" alt="Mail Görseli" width="200">
-  <div id="options"></div>
+  <div class="container">
+
+    <!-- Giriş (Rol Seçimi) -->
+    <section id="join-section" class="card">
+      <h1>Spencer Quiz</h1>
+      <label>İsminiz</label>
+      <input id="nameInput" placeholder="Adını yaz" />
+      <div class="roles">
+        <label><input type="radio" name="role" value="player" checked /> Oyuncu</label>
+        <label><input type="radio" name="role" value="moderator" /> Moderatör</label>
+      </div>
+      <button id="joinBtn">Katıl</button>
+      <p id="joinError" class="error"></p>
+    </section>
+
+    <!-- Lobi -->
+    <section id="lobby-section" class="card hidden">
+      <h2>Lobi</h2>
+      <div class="row">
+        <div>
+          <h3>Oyuncular</h3>
+          <ul id="playersList"></ul>
+        </div>
+        <div>
+          <h3>Moderatör</h3>
+          <p id="moderatorName">—</p>
+        </div>
+      </div>
+      <p id="lobbyInfo"></p>
+      <div id="moderatorControls" class="hidden">
+        <button id="startBtn">Oyunu Başlat</button>
+        <button id="resetBtn" class="secondary">Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- Soru -->
+    <section id="question-section" class="card hidden">
+      <div class="row space-between">
+        <h2 id="qTitle">Soru</h2>
+        <p id="scoreView">Skor: 0</p>
+      </div>
+      <img id="mailImage" alt="Mail Görseli" />
+      <p id="questionText"></p>
+      <div id="options"></div>
+
+      <div id="postAnswerInfo" class="muted"></div>
+
+      <div id="moderatorQuestionControls" class="hidden">
+        <button id="nextBtn">Sonraki Soru</button>
+      </div>
+    </section>
+
+    <!-- Sonuçlar -->
+    <section id="results-section" class="card hidden">
+      <h2>Sonuçlar</h2>
+      <ol id="resultsList"></ol>
+      <div id="moderatorResultsControls" class="hidden">
+        <button id="resetFromResultsBtn">Yeni Oyun</button>
+      </div>
+    </section>
+
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
